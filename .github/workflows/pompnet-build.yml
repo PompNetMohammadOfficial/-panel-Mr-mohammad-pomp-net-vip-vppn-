@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - pompnet/jinx-full-source-transfer
+      - pompnet/final-brand-review
   pull_request:
   workflow_dispatch:
 
