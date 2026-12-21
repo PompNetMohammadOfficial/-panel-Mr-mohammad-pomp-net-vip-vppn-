@@ -70,8 +70,8 @@ if [ "$(q "SELECT COUNT(*) FROM inbounds WHERE tag IN ('inbound-jinx-ws','inboun
     local IID; IID=$(q "SELECT id FROM inbounds WHERE tag='$3';")
     q "INSERT INTO client_traffics(inbound_id,enable,email,up,down,all_time,expiry_time,total,reset,last_online) VALUES($IID,1,'$5',0,0,0,0,0,0,0);"
   }
-  ins 10001 'POMP NET MOHAMMAD WS' inbound-jinx-ws "$WS" jinx
-  ins 10002 'POMP NET MOHAMMAD XHTTP' inbound-jinx-xhttp "$XH" jinx-x
+  ins 10001 'POMP NET MOHAMMAD WS' inbound-jinx-ws "$WS" pompnet
+  ins 10002 'POMP NET MOHAMMAD XHTTP' inbound-jinx-xhttp "$XH" pompnet-x
   # Printed ONCE (first seed only) – afterwards read it in the panel (client -> QR/info)
   echo "==> Seeded. Sub: https://$DOMAIN/$SUB_PATH/$SUBID"
 fi
