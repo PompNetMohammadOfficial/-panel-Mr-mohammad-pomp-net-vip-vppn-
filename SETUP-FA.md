@@ -1,4 +1,4 @@
-# 3x-ui (v2.9.4) با بنر کانال Super Jinx — دیپلوی روی Railway
+# 3x-ui (v2.9.4) با بنر کانال POMP NET MOHAMMAD — دیپلوی روی Railway
 
 ## مراحل
 ۱. یک ریپازیتوری گیت‌هاب بسازید و همهٔ فایل‌های این پوشه را در ریشهٔ آن قرار دهید.
@@ -12,8 +12,8 @@
 آدرس پنل: `https://<دامنه>.up.railway.app/superjinx/` — نام کاربری: **admin** — رمز: **admin**
 
 ## چه چیزهایی خودکار ساخته می‌شود
-- اینباند **@Super_Jinx**: ‏VLESS + WebSocket، مسیر `/jinx` (اصلی)
-- اینباند **@Super_Jinx XHTTP**: ‏VLESS + XHTTP، مسیر `/jinx-x`، حالت auto
+- اینباند **@pompnet**: ‏VLESS + WebSocket، مسیر `/jinx` (اصلی)
+- اینباند **@pompnet XHTTP**: ‏VLESS + XHTTP، مسیر `/jinx-x`، حالت auto
 - یک کلاینت پیش‌فرض (`jinx` / `jinx-x`) با UUID تصادفی و subId مشترک
 - سابسکریپشن: `https://<دامنه>/sub/<subId>`
 - TLS را خود Railway انجام می‌دهد (داخل پنل TLS نداریم). sniffing ‏(http,tls,quic) و tcpFastOpen/tcpNoDelay فعال است، لاگ در سطح warning.
@@ -27,4 +27,4 @@
 
 ## نکته
 اینباند جدید بسازید فقط اگر از طریق WS/XHTTP و مسیر Caddyfile قابل دسترسی باشد؛ Railway فقط یک پورت HTTP عمومی می‌دهد.
-کانال ما: https://t.me/Super_Jinx
+کانال ما: https://t.me/Super_POMP NET
