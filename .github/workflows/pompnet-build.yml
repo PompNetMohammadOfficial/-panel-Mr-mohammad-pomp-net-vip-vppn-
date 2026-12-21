@@ -1,5 +1,8 @@
 name: POMP NET panel build
 on:
+  push:
+    branches:
+      - pompnet/jinx-full-source-transfer
   pull_request:
   workflow_dispatch:
 
@@ -57,7 +60,11 @@ jobs:
           done
           test "$ready" = "1"
           curl -fsS http://127.0.0.1:8080/healthz | grep -q 'ok'
-          curl -fsS http://127.0.0.1:8080/pompnetpanel/ | grep -q 'POMP NET MOHAMMAD'
+          panel_code="$(curl -sS -o "$RUNNER_TEMP/panel.html" -w '%{http_code}' http://127.0.0.1:8080/pompnetpanel/)"
+          echo "Panel HTTP status: $panel_code"
+          head -c 500 "$RUNNER_TEMP/panel.html" || true
+          test "$panel_code" = "200"
+          grep -q 'POMP NET MOHAMMAD' "$RUNNER_TEMP/panel.html"
           login="$(curl -fsS -X POST http://127.0.0.1:8080/pompnetpanel/login \
             -H 'Content-Type: application/json' \
             --data "{\"username\":\"ciadmin\",\"password\":\"$CI_PANEL_PASSWORD\",\"twoFactorCode\":\"\"}")"
