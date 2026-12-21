@@ -4,7 +4,7 @@
 
 <img src="./emblem.svg" alt="POMP NET emblem" width="160"/>
 
-<a href="https://t.me/pompnet"><img src="https://readme-typing-svg.demolab.com?font=Vazirmatn&weight=700&size=26&duration=2800&pause=700&color=00F0FF&center=true&vCenter=true&width=800&height=50&lines=%E2%9A%A1+Super+POMP NET+%E2%80%94+Fast.+Free.+Secure.;POMP NET+never+sleeps.+Your+connection+never+drops.;3x-ui+v2.9.4+%C2%B7+One-click+Railway+deploy;VLESS+WS+%2Fjinx+%C2%B7+XHTTP+%2Fjinx-x;Join+%40pompnet+on+Telegram+%F0%9F%9A%80" alt="Typing SVG"/></a>
+<a href="https://t.me/pompnet"><img src="https://readme-typing-svg.demolab.com?font=Vazirmatn&weight=700&size=26&duration=2800&pause=700&color=00F0FF&center=true&vCenter=true&width=800&height=50&lines=%E2%9A%A1+Super+POMP NET+%E2%80%94+Fast.+Free.+Secure.;POMP NET+never+sleeps.+Your+connection+never+drops.;3x-ui+v2.9.4+%C2%B7+One-click+Railway+deploy;VLESS+WS+%2Fpomp-ws+%C2%B7+XHTTP+%2Fpomp-xhttp;Join+%40pompnet+on+Telegram+%F0%9F%9A%80" alt="Typing SVG"/></a>
 
 <a href="https://t.me/pompnet"><img src="https://readme-typing-svg.demolab.com?font=Vazirmatn&weight=700&size=26&duration=2800&pause=700&color=FF00E0&center=true&vCenter=true&width=800&height=50&lines=%D8%B3%D9%88%D9%BE%D8%B1+%D8%AC%DB%8C%D9%86%DA%A9%D8%B3+%E2%80%94+%D8%B3%D8%B1%DB%8C%D8%B9%D8%8C+%D8%B1%D8%A7%DB%8C%DA%AF%D8%A7%D9%86%D8%8C+%D8%A7%D9%85%D9%86;%D9%BE%D9%86%D9%84+%D9%88+%DA%A9%D8%A7%D9%86%D9%81%DB%8C%DA%AF+%D8%B1%D8%A7%DB%8C%DA%AF%D8%A7%D9%86+%D8%AF%D8%B1+%40pompnet" alt="Typing SVG FA"/></a>
 
