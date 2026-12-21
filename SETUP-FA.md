@@ -12,19 +12,19 @@
 آدرس پنل: `https://<دامنه>.up.railway.app/superjinx/` — نام کاربری: **admin** — رمز: **admin**
 
 ## چه چیزهایی خودکار ساخته می‌شود
-- اینباند **@pompnet**: ‏VLESS + WebSocket، مسیر `/jinx` (اصلی)
-- اینباند **@pompnet XHTTP**: ‏VLESS + XHTTP، مسیر `/jinx-x`، حالت auto
+- اینباند **@pompnet**: ‏VLESS + WebSocket، مسیر `/pomp-ws` (اصلی)
+- اینباند **@pompnet XHTTP**: ‏VLESS + XHTTP، مسیر `/pomp-xhttp`، حالت auto
 - یک کلاینت پیش‌فرض (`jinx` / `jinx-x`) با UUID تصادفی و subId مشترک
 - سابسکریپشن: `https://<دامنه>/sub/<subId>`
 - TLS را خود Railway انجام می‌دهد (داخل پنل TLS نداریم). sniffing ‏(http,tls,quic) و tcpFastOpen/tcpNoDelay فعال است، لاگ در سطح warning.
 
 ## لینک سابسکریپشن کجاست؟
 - در لاگ دیپلوی Railway خطی مثل: `==> Panel: ... Sub: https://.../sub/xxxx`
-- یا در پنل: Inbounds ← کلاینت jinx ← آیکون QR/اطلاعات.
+- یا در پنل: Inbounds ← کلاینت pompnet ← آیکون QR/اطلاعات.
 
 ## مسیرها روی یک پورت ($PORT)
-`/jinx` ← Xray WS ‏| `/jinx-x` ← Xray XHTTP ‏| `/<sub-path>/` ، `/<sub-path>-json/` ، `/<sub-path>-clash/` ← سرور سابسکریپشن ‏| `/<panel-path>/` ← پنل ‏| بقیه ← 404
+`/pomp-ws` ← Xray WS ‏| `/pomp-xhttp` ← Xray XHTTP ‏| `/<sub-path>/` ، `/<sub-path>-json/` ، `/<sub-path>-clash/` ← سرور سابسکریپشن ‏| `/<panel-path>/` ← پنل ‏| بقیه ← 404
 
 ## نکته
 اینباند جدید بسازید فقط اگر از طریق WS/XHTTP و مسیر Caddyfile قابل دسترسی باشد؛ Railway فقط یک پورت HTTP عمومی می‌دهد.
-کانال ما: https://t.me/Super_POMP NET
+کانال ما: https://t.me/pompnet
