@@ -5,7 +5,7 @@ This repository already contains the production Dockerfile, `railway.json`, and 
 ## Verified repository and deployment snapshot — 2026-12-21
 
 - GitHub Actions run **#115** completed successfully: [view run](https://github.com/PompNetMohammadOfficial/-panel-Mr-mohammad-pomp-net-vip-vppn-/actions/runs/50821564061).
-- That CI run passed the Docker build, smoke checks, persistence checks, and the **test-environment** upgrade test for an existing Jinx database.
+- That CI run passed the Docker build, smoke checks, persistence checks, and the **test-environment** upgrade test for an existing legacy database.
 - This is not proof that a live production database has been migrated or preserved.
 - The connected Railway account currently lists **zero projects** and its personal workspace reports **zero projects**. Therefore there is no production project, environment, service, or deployment to verify yet.
 - The Railway account previously returned a trial-expired restriction when project creation was attempted. Railway plan activation is still required before creating production resources.
