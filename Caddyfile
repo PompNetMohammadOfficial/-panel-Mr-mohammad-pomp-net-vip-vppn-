@@ -43,12 +43,12 @@
 		header_down Cache-Control "no-store, private"
 	}
 
-	@panel path /{$PANEL_PATH} /{$PANEL_PATH}/*
-	reverse_proxy @panel 127.0.0.1:{$PANEL_PORT:2053}
-
 	redir / /{$PANEL_PATH}/ 302
 	respond /healthz "ok" 200
 	respond /robots.txt "User-agent: *
 Disallow: /" 200
-	respond 404
+
+	# All non-Xray/non-subscription traffic belongs to the panel. This avoids
+	# accidentally returning Caddy's 404 when the stored base path is customized.
+	reverse_proxy 127.0.0.1:{$PANEL_PORT:2053}
 }
