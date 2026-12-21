@@ -1,5 +1,5 @@
 #!/bin/bash
-# Super Jinx 3x-ui entrypoint for Railway: seed DB on first start, run x-ui + caddy on $PORT
+# POMP NET MOHAMMAD 3x-ui entrypoint: seed DB on first start, run x-ui + caddy on $PORT
 set -euo pipefail
 umask 077
 DB=/etc/x-ui/x-ui.db
@@ -28,7 +28,7 @@ GENPW=0
 if [ -z "$P" ] && [ ! -f "$DB" ]; then P=admin; GENPW=1; fi
 
 # Non-guessable paths (persisted in the volume; override with env vars)
-PANEL_PATH=$(secret panelpath "${XUI_PANEL_PATH:-superjinx}" 16)
+PANEL_PATH=$(secret panelpath "${XUI_PANEL_PATH:-pompnetpanel}" 16)
 SUB_PATH=$(secret subpath "${XUI_SUB_PATH:-sub}" 12)
 export PANEL_PATH SUB_PATH WS_PATH="${WS_PATH:-/jinx}" XHTTP_PATH="${XHTTP_PATH:-/jinx-x}"
 
@@ -58,7 +58,7 @@ if [ "$(q "SELECT COUNT(*) FROM inbounds WHERE tag IN ('inbound-jinx-ws','inboun
   UUID=$(cat /proc/sys/kernel/random/uuid)
   SUBID=$(rnd 32)            # 128-bit, not brute-forceable
   NOW=$(($(date +%s) * 1000))
-  CL() { printf '{"id":"%s","flow":"","email":"%s","limitIp":0,"totalGB":0,"expiryTime":0,"enable":true,"tgId":0,"subId":"%s","comment":"Super Jinx","reset":0,"created_at":%s,"updated_at":%s}' "$UUID" "$1" "$SUBID" "$NOW" "$NOW"; }
+  CL() { printf '{"id":"%s","flow":"","email":"%s","limitIp":0,"totalGB":0,"expiryTime":0,"enable":true,"tgId":0,"subId":"%s","comment":"POMP NET MOHAMMAD","reset":0,"created_at":%s,"updated_at":%s}' "$UUID" "$1" "$SUBID" "$NOW" "$NOW"; }
   EXT="[{\"forceTls\":\"tls\",\"dest\":\"$DOMAIN\",\"port\":443,\"remark\":\"\"}]"
   SNIFF='{"enabled":true,"destOverride":["http","tls","quic"],"metadataOnly":false,"routeOnly":true}'
   SOCK='"sockopt":{"tcpFastOpen":true,"tcpNoDelay":true,"tcpKeepAliveIdle":30,"tcpKeepAliveInterval":15}'
@@ -70,8 +70,8 @@ if [ "$(q "SELECT COUNT(*) FROM inbounds WHERE tag IN ('inbound-jinx-ws','inboun
     local IID; IID=$(q "SELECT id FROM inbounds WHERE tag='$3';")
     q "INSERT INTO client_traffics(inbound_id,enable,email,up,down,all_time,expiry_time,total,reset,last_online) VALUES($IID,1,'$5',0,0,0,0,0,0,0);"
   }
-  ins 10001 '@Super_Jinx' inbound-jinx-ws "$WS" jinx
-  ins 10002 '@Super_Jinx XHTTP' inbound-jinx-xhttp "$XH" jinx-x
+  ins 10001 'POMP NET MOHAMMAD WS' inbound-jinx-ws "$WS" jinx
+  ins 10002 'POMP NET MOHAMMAD XHTTP' inbound-jinx-xhttp "$XH" jinx-x
   # Printed ONCE (first seed only) – afterwards read it in the panel (client -> QR/info)
   echo "==> Seeded. Sub: https://$DOMAIN/$SUB_PATH/$SUBID"
 fi
