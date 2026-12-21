@@ -2,6 +2,16 @@
 
 This repository already contains the production Dockerfile, `railway.json`, and the GitHub Actions workflow at `.github/workflows/deploy-railway.yml`.
 
+## Verified repository and deployment snapshot — 2026-12-21
+
+- GitHub Actions run **#115** completed successfully: [view run](https://github.com/PompNetMohammadOfficial/-panel-Mr-mohammad-pomp-net-vip-vppn-/actions/runs/50821564061).
+- That CI run passed the Docker build, smoke checks, persistence checks, and the **test-environment** upgrade test for an existing Jinx database.
+- This is not proof that a live production database has been migrated or preserved.
+- The connected Railway account currently lists **zero projects** and its personal workspace reports **zero projects**. Therefore there is no production project, environment, service, or deployment to verify yet.
+- The Railway account previously returned a trial-expired restriction when project creation was attempted. Railway plan activation is still required before creating production resources.
+- Live /healthz, production database preservation, subscription/QR checks, and a real V2RayNG connection remain **not tested** because no Railway production instance exists.
+- The full-source integration PR is separate from this deployment guide. Do not treat this guide or a green CI run as proof that the full-source PR has been merged into main.
+
 ## Important status
 
 A successful GitHub Actions image build is **not** a Railway deployment. The deploy job requires a real Railway project, environment, service, and an active Railway account. Do not mark the panel as deployed until the Railway deployment and live health checks succeed.
