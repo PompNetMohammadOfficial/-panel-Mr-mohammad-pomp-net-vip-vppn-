@@ -145,7 +145,7 @@ jobs:
             exit 1
           fi
 
-          old_login="$(docker exec jinx-legacy-ci curl -fsS -X POST http://127.0.0.1:2053/$old_panel_path/login \
+          old_login="$(docker exec jinx-legacy-ci curl -fsS -X POST http://127.0.0.1:8080/$old_panel_path/login \
             -H 'Content-Type: application/json' \
             --data "{\"username\":\"ciadmin\",\"password\":\"$CI_PANEL_PASSWORD\",\"twoFactorCode\":\"\"}")"
           echo "Legacy login response: $old_login"
