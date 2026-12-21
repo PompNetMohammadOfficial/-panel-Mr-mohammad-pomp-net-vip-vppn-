@@ -1,0 +1,29 @@
+name: POMP NET panel build
+on:
+  push:
+    branches:
+      - pompnet/jinx-full-source-transfer
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate entrypoint shell syntax
+        run: bash -n entrypoint.sh
+      - name: Verify required templates and legal notices
+        run: |
+          test -s login.html
+          test -s index.html
+          test -s subpage.html
+          test -s sjTelegram.html
+          test -s LICENSE
+          test -s NOTICE
+          grep -q 'POMP NET MOHAMMAD' login.html
+          grep -q 'HttpUtil.post.*\/login' login.html
+          grep -q 'Super Jinx — https://t.me/Super_Jinx' NOTICE
+      - name: Build panel image
+        run: docker build --pull --tag pompnet-jinx-panel:ci .
