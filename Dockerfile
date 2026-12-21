@@ -6,6 +6,8 @@ WORKDIR /app
 RUN git clone --depth 1 --branch ${XUI_TAG} https://github.com/MHSanaei/3x-ui.git .
 COPY subpage.html web/html/settings/panel/subscription/subpage.html
 COPY sjTelegram.html web/html/component/sjTelegram.html
+COPY aSidebar.html web/html/component/aSidebar.html
+COPY page.html web/html/common/page.html
 COPY index.html web/html/index.html
 COPY login.html web/html/login.html
 ENV CGO_ENABLED=1 CGO_CFLAGS="-D_LARGEFILE64_SOURCE"
