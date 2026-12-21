@@ -135,8 +135,8 @@ jobs:
             sleep 2
           done
           if [ "$ready" != "1" ]; then
-            echo "::error::Original Jinx panel did not return HTTP 200 at /superjinx/ (last status: $code)"
-            docker exec jinx-legacy-ci sh -c 'curl -sS -D - -o /tmp/jinx-probe-body http://127.0.0.1:8080/superjinx/ || true; head -c 1000 /tmp/jinx-probe-body 2>/dev/null || true' || true
+            echo "::error::Original Jinx panel did not return HTTP 200 at /$old_panel_path/ (last status: $code)"
+            docker exec jinx-legacy-ci sh -c "curl -sS -D - -o /tmp/jinx-probe-body http://127.0.0.1:8080/$old_panel_path/ || true; head -c 1000 /tmp/jinx-probe-body 2>/dev/null || true" || true
             exit 1
           fi
 
