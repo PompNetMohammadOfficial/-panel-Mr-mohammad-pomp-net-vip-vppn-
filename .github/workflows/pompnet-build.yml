@@ -1,13 +1,10 @@
 name: POMP NET panel build
 on:
-  push:
-    branches:
-      - pompnet/jinx-full-source-transfer
   pull_request:
   workflow_dispatch:
 
 jobs:
-  docker-build:
+  docker-build-and-smoke:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -25,5 +22,63 @@ jobs:
           grep -q 'POMP NET MOHAMMAD' login.html
           grep -q 'HttpUtil.post.*\/login' login.html
           grep -q 'Super Jinx — https://t.me/Super_Jinx' NOTICE
+      - name: Validate Caddy configuration
+        run: |
+          docker run --rm \
+            -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            -e PORT=8080 -e PANEL_PATH=pompnetpanel -e PANEL_PORT=2053 \
+            -e WS_PATH=/pomp-ws -e WS_PORT=10001 \
+            -e XHTTP_PATH=/pomp-xhttp -e XHTTP_PORT=10002 \
+            -e SUB_PATH=sub -e SUB_JSON_PATH=sub-json -e SUB_CLASH_PATH=sub-clash -e SUB_PORT=2096 \
+            caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
       - name: Build panel image
         run: docker build --pull --tag pompnet-jinx-panel:ci .
+      - name: Run login, subscription and persistence smoke tests
+        env:
+          CI_PANEL_PASSWORD: "PompNet-CI-Only-Password-948271!"
+        run: |
+          set -euo pipefail
+          DATA_DIR="$RUNNER_TEMP/pompnet-ci-data"
+          mkdir -p "$DATA_DIR"
+          docker run -d --name pompnet-ci-panel \
+            -p 127.0.0.1:8080:8080 \
+            -e PORT=8080 -e RAILWAY_PUBLIC_DOMAIN=localhost \
+            -e XUI_USERNAME=ciadmin -e XUI_PASSWORD="$CI_PANEL_PASSWORD" \
+            -v "$DATA_DIR:/etc/x-ui" pompnet-jinx-panel:ci
+          cleanup() {
+            docker logs pompnet-ci-panel 2>&1 | tail -n 100 || true
+            docker rm -f pompnet-ci-panel >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          ready=0
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8080/healthz >/dev/null 2>&1; then ready=1; break; fi
+            sleep 2
+          done
+          test "$ready" = "1"
+          curl -fsS http://127.0.0.1:8080/healthz | grep -q 'ok'
+          curl -fsS http://127.0.0.1:8080/pompnetpanel/ | grep -q 'POMP NET MOHAMMAD'
+          login="$(curl -fsS -X POST http://127.0.0.1:8080/pompnetpanel/login \
+            -H 'Content-Type: application/json' \
+            --data "{\"username\":\"ciadmin\",\"password\":\"$CI_PANEL_PASSWORD\",\"twoFactorCode\":\"\"}")"
+          echo "$login" | grep -q '"success":true'
+          inbound_count="$(docker exec pompnet-ci-panel sqlite3 /etc/x-ui/x-ui.db "SELECT COUNT(*) FROM inbounds WHERE tag IN ('inbound-jinx-ws','inbound-jinx-xhttp');")"
+          test "$inbound_count" = "2"
+          sub_id="$(docker exec pompnet-ci-panel sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(settings,'$.clients[0].subId') FROM inbounds WHERE tag='inbound-jinx-ws' LIMIT 1;")"
+          test -n "$sub_id"
+          sub_response="$(curl -fsS "http://127.0.0.1:8080/sub/$sub_id")"
+          if ! printf '%s' "$sub_response" | grep -q 'vless://'; then
+            printf '%s' "$sub_response" | base64 -d | grep -q 'vless://'
+          fi
+          docker stop pompnet-ci-panel >/dev/null
+          docker start pompnet-ci-panel >/dev/null
+          ready=0
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8080/healthz >/dev/null 2>&1; then ready=1; break; fi
+            sleep 2
+          done
+          test "$ready" = "1"
+          persisted_sub_id="$(docker exec pompnet-ci-panel sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(settings,'$.clients[0].subId') FROM inbounds WHERE tag='inbound-jinx-ws' LIMIT 1;")"
+          test "$persisted_sub_id" = "$sub_id"
+          test "$(docker exec pompnet-ci-panel sqlite3 /etc/x-ui/x-ui.db 'PRAGMA integrity_check;')" = "ok"
+          test "$(docker exec pompnet-ci-panel sh -c 'ls /etc/x-ui/backups/x-ui-*.db 2>/dev/null | wc -l')" -ge 1
