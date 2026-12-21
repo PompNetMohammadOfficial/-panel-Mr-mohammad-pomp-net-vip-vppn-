@@ -11,7 +11,6 @@
 [![Telegram](https://img.shields.io/badge/JOIN_TELEGRAM-@pompnet-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/pompnet)
 [![Railway](https://img.shields.io/badge/Deploy-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://railway.com/new)
 [![Xray](https://img.shields.io/badge/Xray-VLESS_WS_%7C_XHTTP-7C3AED?style=for-the-badge)](https://github.com/XTLS/Xray-core)
-[![3x-ui](https://img.shields.io/badge/3x--ui-v2.9.4-FF00E0?style=for-the-badge)](https://github.com/MHSanaei/3x-ui)
 [![Caddy](https://img.shields.io/badge/Caddy-reverse_proxy-1F88C0?style=for-the-badge&logo=caddy&logoColor=white)](https://caddyserver.com)
 [![License](https://img.shields.io/badge/License-GPL--3.0-00F0FF?style=for-the-badge)](https://github.com/MHSanaei/3x-ui/blob/main/LICENSE)
 
@@ -29,7 +28,7 @@
 
 ## 🦄 داستان POMP NET
 
-**POMP NET MOHAMMAD** فقط یک پنل نیست؛ یک هویت است. کانالی برای اتصال **سریع، رایگان و امن** — جایی که پنل‌ها، کانفیگ‌ها و آموزش‌ها بی‌وقفه منتشر می‌شوند. پمپ نت همیشه آنلاین است ⚡ و این ریپو، همان قدرت را با یک کلیک روی Railway برای شما بالا می‌آورد: پنل **3x-ui نسخهٔ 2.9.4** با بنر اختصاصی کانال، Caddy به‌عنوان ریورس‌پراکسی و اینباندهای آماده.
+**POMP NET MOHAMMAD** فقط یک پنل نیست؛ یک هویت است. کانالی برای اتصال **سریع، رایگان و امن** — جایی که پنل‌ها، کانفیگ‌ها و آموزش‌ها بی‌وقفه منتشر می‌شوند. پمپ نت همیشه آنلاین است ⚡ و این ریپو، همان قدرت را با یک کلیک روی Railway برای شما بالا می‌آورد: پنل اختصاصی POMP NET MOHAMMAD با رابط برندشده، پراکسی امن و اینباندهای آماده.
 
 > 📢 **برای پنل‌های بیشتر، کانفیگ و پنل‌های رایگان، همین حالا به کانال ما بپیوندید 👉 [@pompnet](https://t.me/pompnet)**
 
@@ -52,7 +51,7 @@
 | `/pomp-ws` | Xray ‏WebSocket |
 | `/pomp-xhttp` | Xray ‏XHTTP |
 | `/sub/` ، `/json/` ، `/clash/` | سرور سابسکریپشن |
-| بقیه | پنل 3x-ui |
+| بقیه | پنل اختصاصی POMP NET MOHAMMAD |
 
 <p align="center"><img src="./h-setup.svg" width="80%"/></p>
 
@@ -83,7 +82,7 @@
 
 ## 🦄 The POMP NET Story
 
-**POMP NET MOHAMMAD** isn't just a panel — it's an identity. A Telegram channel for **fast, free and secure** connections, dropping panels, configs and guides nonstop. POMP NET never sleeps ⚡ — and this repo brings that power to Railway in one click: **3x-ui v2.9.4** with the POMP NET MOHAMMAD channel banner, Caddy reverse proxy and ready-made inbounds.
+**POMP NET MOHAMMAD** isn't just a panel — it's an identity. A Telegram channel for **fast, free and secure** connections, dropping panels, configs and guides nonstop. POMP NET never sleeps ⚡ — and this repo brings that power to Railway in one click: the POMP NET MOHAMMAD branded control panel, Caddy reverse proxy and ready-made inbounds.
 
 > 📢 **For more panels and free panels & configs, join our channel 👉 [@pompnet](https://t.me/pompnet)**
 
@@ -106,7 +105,7 @@ Everything on a single port (`$PORT`):
 | `/pomp-ws` | Xray WebSocket |
 | `/pomp-xhttp` | Xray XHTTP |
 | `/sub/`, `/json/`, `/clash/` | Subscription server |
-| everything else | 3x-ui panel |
+| everything else | POMP NET MOHAMMAD panel |
 
 <p align="center"><img src="./h-setup.svg" width="80%"/></p>
 
@@ -152,7 +151,7 @@ Based on [3x-ui](https://github.com/MHSanaei/3x-ui), released under **GPL-3.0** 
 
 <img src="./divider.svg" width="100%"/>
 
-<img src="./h-join-jinx.svg" width="80%"/>
+<img src="./h-join-pompnet.svg" width="80%"/>
 
 <img src="./emblem.svg" width="110"/>
 
@@ -161,7 +160,7 @@ Based on [3x-ui](https://github.com/MHSanaei/3x-ui), released under **GPL-3.0** 
 
 <a href="https://t.me/pompnet"><img src="https://img.shields.io/badge/%F0%9F%9A%80_JOIN_POMP_NET-t.me%2FSuper__POMP NET-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" height="48"/></a>
 
-<sub>© 2026 POMP NET MOHAMMAD · GPL-3.0 · Built on <a href="https://github.com/MHSanaei/3x-ui">3x-ui</a> · Made with ⚡ by POMP NET MOHAMMAD</sub>
+<sub>© 2026 POMP NET MOHAMMAD · GPL-3.0 · Powered by open-source components · Made with ⚡ by POMP NET MOHAMMAD</sub>
 
 </div>
 
