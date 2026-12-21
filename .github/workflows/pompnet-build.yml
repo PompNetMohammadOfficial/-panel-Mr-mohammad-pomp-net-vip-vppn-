@@ -152,7 +152,15 @@ jobs:
             if curl -fsS http://127.0.0.1:8081/healthz 2>/dev/null | grep -q 'ok'; then ready=1; break; fi
             sleep 2
           done
-          test "$ready" = "1"
+          if [ "$ready" != "1" ]; then
+            echo "::error::POMP NET did not become healthy after the Jinx database upgrade."
+            docker ps -a
+            docker inspect pompnet-upgrade-ci --format '{{json .State}}' || true
+            docker logs pompnet-upgrade-ci 2>&1 | tail -n 200 || true
+            echo "Legacy database files:"
+            find "$DATA_DIR" -maxdepth 2 -type f -printf '%p %s bytes\\n' || true
+            exit 1
+          fi
 
           panel_code="$(curl -sS -o "$RUNNER_TEMP/upgraded-panel.html" -w '%{http_code}' http://127.0.0.1:8081/superjinx/)"
           test "$panel_code" = "200"
