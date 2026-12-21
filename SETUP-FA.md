@@ -9,12 +9,12 @@
 ۶. منطقهٔ سرویس را روی **اروپا (EU West)** بگذارید؛ سرعت واقعی به منطقه و اینترنت کاربر بستگی دارد.
 
 ## ورود به پنل
-آدرس پنل: `https://<دامنه>.up.railway.app/superjinx/` — نام کاربری: **admin** — رمز: **admin**
+آدرس پنل: `https://<دامنه>.up.railway.app/pompnetpanel/` — نام کاربری پیش‌فرض: **admin** — رمز اولیه به‌صورت تصادفی ساخته می‌شود و یک‌بار در لاگ نمایش داده می‌شود؛ با `XUI_USERNAME` و `XUI_PASSWORD` قابل تنظیم است.
 
 ## چه چیزهایی خودکار ساخته می‌شود
 - اینباند **@pompnet**: ‏VLESS + WebSocket، مسیر `/pomp-ws` (اصلی)
 - اینباند **@pompnet XHTTP**: ‏VLESS + XHTTP، مسیر `/pomp-xhttp`، حالت auto
-- یک کلاینت پیش‌فرض (`jinx` / `jinx-x`) با UUID تصادفی و subId مشترک
+- یک کلاینت پیش‌فرض (`pompnet` / `pompnet-x`) با UUID تصادفی و subId مشترک
 - سابسکریپشن: `https://<دامنه>/sub/<subId>`
 - TLS را خود Railway انجام می‌دهد (داخل پنل TLS نداریم). sniffing ‏(http,tls,quic) و tcpFastOpen/tcpNoDelay فعال است، لاگ در سطح warning.
 
