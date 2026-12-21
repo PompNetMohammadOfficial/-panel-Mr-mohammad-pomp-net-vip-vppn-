@@ -152,12 +152,12 @@ jobs:
           echo "Legacy login response: $old_login"
           echo "$old_login" | grep -q '"success":true'
 
-          old_count="$(sqlite3 "$DATA_DIR/x-ui.db" "SELECT COUNT(*) FROM inbounds WHERE tag IN ('inbound-jinx-ws','inbound-jinx-xhttp');")"
+          old_count="$(docker exec jinx-legacy-ci sqlite3 /etc/x-ui/x-ui.db "SELECT COUNT(*) FROM inbounds WHERE tag IN ('inbound-jinx-ws','inbound-jinx-xhttp');")"
           echo "Legacy inbound count: $old_count"
           test "$old_count" = "2"
-          old_uuid="$(sqlite3 "$DATA_DIR/x-ui.db" "SELECT json_extract(settings,'$.clients[0].id') FROM inbounds WHERE tag='inbound-jinx-ws';")"
-          old_sub_id="$(sqlite3 "$DATA_DIR/x-ui.db" "SELECT json_extract(settings,'$.clients[0].subId') FROM inbounds WHERE tag='inbound-jinx-ws';")"
-          old_ws_path="$(sqlite3 "$DATA_DIR/x-ui.db" "SELECT json_extract(stream_settings,'$.wsSettings.path') FROM inbounds WHERE tag='inbound-jinx-ws';")"
+          old_uuid="$(docker exec jinx-legacy-ci sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(settings,'$.clients[0].id') FROM inbounds WHERE tag='inbound-jinx-ws';")"
+          old_sub_id="$(docker exec jinx-legacy-ci sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(settings,'$.clients[0].subId') FROM inbounds WHERE tag='inbound-jinx-ws';")"
+          old_ws_path="$(docker exec jinx-legacy-ci sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(stream_settings,'$.wsSettings.path') FROM inbounds WHERE tag='inbound-jinx-ws';")"
           echo "Legacy UUID present: $([ -n "$old_uuid" ] && echo yes || echo no)"
           echo "Legacy subscription ID present: $([ -n "$old_sub_id" ] && echo yes || echo no)"
           echo "Legacy WS path: $old_ws_path"
@@ -201,16 +201,16 @@ jobs:
             --data "{\"username\":\"ciadmin\",\"password\":\"$CI_PANEL_PASSWORD\",\"twoFactorCode\":\"\"}")"
           echo "$new_login" | grep -q '"success":true'
 
-          new_count="$(sqlite3 "$DATA_DIR/x-ui.db" "SELECT COUNT(*) FROM inbounds WHERE tag IN ('inbound-jinx-ws','inbound-jinx-xhttp');")"
-          new_uuid="$(sqlite3 "$DATA_DIR/x-ui.db" "SELECT json_extract(settings,'$.clients[0].id') FROM inbounds WHERE tag='inbound-jinx-ws';")"
-          new_sub_id="$(sqlite3 "$DATA_DIR/x-ui.db" "SELECT json_extract(settings,'$.clients[0].subId') FROM inbounds WHERE tag='inbound-jinx-ws';")"
-          new_ws_path="$(sqlite3 "$DATA_DIR/x-ui.db" "SELECT json_extract(stream_settings,'$.wsSettings.path') FROM inbounds WHERE tag='inbound-jinx-ws';")"
+          new_count="$(docker exec pompnet-upgrade-ci sqlite3 /etc/x-ui/x-ui.db "SELECT COUNT(*) FROM inbounds WHERE tag IN ('inbound-jinx-ws','inbound-jinx-xhttp');")"
+          new_uuid="$(docker exec pompnet-upgrade-ci sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(settings,'$.clients[0].id') FROM inbounds WHERE tag='inbound-jinx-ws';")"
+          new_sub_id="$(docker exec pompnet-upgrade-ci sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(settings,'$.clients[0].subId') FROM inbounds WHERE tag='inbound-jinx-ws';")"
+          new_ws_path="$(docker exec pompnet-upgrade-ci sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(stream_settings,'$.wsSettings.path') FROM inbounds WHERE tag='inbound-jinx-ws';")"
           test "$new_count" = "2"
           test "$new_uuid" = "$old_uuid"
           test "$new_sub_id" = "$old_sub_id"
           test "$new_ws_path" = "$old_ws_path"
-          test "$(sqlite3 "$DATA_DIR/x-ui.db" 'PRAGMA integrity_check;')" = "ok"
-          test "$(find "$DATA_DIR/backups" -maxdepth 1 -name 'x-ui-*.db' | wc -l)" -ge 1
+          test "$(docker exec pompnet-upgrade-ci sqlite3 /etc/x-ui/x-ui.db 'PRAGMA integrity_check;')" = "ok"
+          test "$(docker exec pompnet-upgrade-ci sh -c "find /etc/x-ui/backups -maxdepth 1 -name 'x-ui-*.db' | wc -l")" -ge 1
 
           sub_response="$(docker exec pompnet-upgrade-ci curl -fsS "http://127.0.0.1:8080/sub/$old_sub_id")"
           if ! printf '%s' "$sub_response" | grep -q 'vless://'; then
