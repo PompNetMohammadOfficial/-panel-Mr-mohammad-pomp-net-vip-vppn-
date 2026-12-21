@@ -165,8 +165,11 @@ This distribution is released under **GPL-3.0**. Required third-party attributio
 </div>
 
 
-## Legal attribution
+<details>
+<summary>Third-party legal attribution</summary>
 
 Required third-party attribution and license notices are preserved in `NOTICE` and `LICENSE`.
 
 The original Railway/Caddy deployment additions incorporated into this POMP NET MOHAMMAD distribution retain their required author credit: **Super Jinx — https://t.me/Super_Jinx**. This is a legal attribution only; the active product branding and user interface remain POMP NET MOHAMMAD.
+
+</details>
