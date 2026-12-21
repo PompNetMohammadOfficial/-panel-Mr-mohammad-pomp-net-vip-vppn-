@@ -85,9 +85,9 @@ footer{text-align:center;padding:60px 0 30px}
   var SJ = { name: 'POMP NET MOHAMMAD', h: '@pompnet', url: 'https://t.me/pompnet' };
 
   // Branding rendered by JS (several places)
-  document.getElementById('copy').innerHTML = '© 2026 ' + SJ.name + ' · GPL-3.0 · based on 3x-ui · <a style="color:#00f0ff" href="' + SJ.url + '">' + SJ.h + '</a>';
+  document.getElementById('copy').innerHTML = '© 2026 ' + SJ.name + ' · GPL-3.0 · POMP NET MOHAMMAD · <a style="color:#00f0ff" href="' + SJ.url + '">' + SJ.h + '</a>';
   document.getElementById('wm').innerHTML = '⚡ ' + SJ.name + ' · <a href="' + SJ.url + '" target="_blank">' + SJ.h + '</a>';
-  document.title = 'POMP NET MOHAMMAD · ' + SJ.h + ' · 3x-ui on Railway';
+  document.title = 'POMP NET MOHAMMAD · ' + SJ.h + ' · POMP NET MOHAMMAD Panel';
   console.log('%c' + SJ.name + ' %c' + SJ.url, 'color:#8057ff;font-size:28px;font-weight:900', 'color:#00f0ff;font-size:16px');
   setInterval(function(){
     document.querySelectorAll('.sj-link').forEach(function(a){ a.href = SJ.url; });
@@ -105,7 +105,7 @@ footer{text-align:center;padding:60px 0 30px}
   });
 
   // Typing effect
-  var lines = ['⚡ ' + SJ.name + ' — سریع، رایگان، امن', 'Fast. Free. Secure. — ' + SJ.h, 'جینکس هیچ‌وقت نمی‌خوابد 🦄', 'One-click 3x-ui on Railway 🚀'];
+  var lines = ['⚡ ' + SJ.name + ' — سریع، رایگان، امن', 'Fast. Free. Secure. — ' + SJ.h, 'پمپ نت؛ همیشه متصل، همیشه آماده ♥', 'POMP NET MOHAMMAD · Secure Panel 🚀'];
   var el = document.getElementById('type'), li = 0, ci = 0, del = false;
   (function tick(){
     var s = lines[li];
@@ -122,7 +122,7 @@ footer{text-align:center;padding:60px 0 30px}
     ['🔶 VLESS + XHTTP', 'مسیر <code>/pomp-xhttp</code>، حالت auto', 'XHTTP inbound on /pomp-xhttp'],
     ['🔗 سابسکریپشن خودکار', '<code>/sub/</code> · <code>/json/</code> · <code>/clash/</code>', 'Auto subscription with shared subId'],
     ['🔒 TLS توسط Railway', 'Caddy ریورس‌پراکسی روی یک پورت', 'Caddy routes everything on $PORT'],
-    ['🎨 بنر ' + SJ.name, 'بنر اختصاصی کانال داخل پنل 3x-ui v2.9.4', 'Channel banner inside the panel']
+    ['🎨 بنر ' + SJ.name, 'رابط اختصاصی POMP NET MOHAMMAD', 'Channel banner inside the panel']
   ];
   document.getElementById('cards').innerHTML = cards.map(function(c){
     return '<div class="card"><b>' + c[0] + '</b>' + c[1] + '<div class="en">' + c[2] + '</div></div>';
