@@ -67,12 +67,12 @@
 <p align="center"><img src="./h-subscription.svg" width="80%"/></p>
 
 - در لاگ دیپلوی Railway: `==> Panel: ... Sub: https://.../sub/xxxx`
-- یا در پنل: Inbounds ← کلاینت jinx ← آیکون QR/اطلاعات
+- یا در پنل: Inbounds ← کلاینت pompnet ← آیکون QR/اطلاعات
 
 <p align="center"><img src="./h-security.svg" width="80%"/></p>
 
 > [!WARNING]
-> نام کاربری/رمز پیش‌فرض **admin / admin** است. **بلافاصله تغییرش دهید** یا از `XUI_USERNAME` / `XUI_PASSWORD` استفاده کنید.
+> در نصب تازه، رمز قوی و تصادفی ساخته می‌شود و فقط یک‌بار در لاگ راه‌اندازی نمایش داده می‌شود. برای تعیین رمز دلخواه، متغیرهای `XUI_USERNAME` و `XUI_PASSWORD` را تنظیم کنید. اطلاعات ورود دیتابیس موجود حفظ می‌شود، مگر اینکه صریحاً بازنویسی کنید.
 
 > [!NOTE]
 > Railway فقط یک پورت HTTP عمومی می‌دهد؛ اینباند جدید فقط از طریق WS/XHTTP و مسیر تعریف‌شده در Caddyfile قابل دسترسی است.
@@ -126,7 +126,7 @@ Everything on a single port (`$PORT`):
 <p align="center"><img src="./h-security.svg" width="80%"/></p>
 
 > [!WARNING]
-> Default login is **admin / admin**. **Change it immediately** or set `XUI_USERNAME` / `XUI_PASSWORD`.
+> On a fresh install, a random strong password is generated and printed once in the startup logs. Set `XUI_USERNAME` and `XUI_PASSWORD` to provide your own credentials. Existing database credentials are preserved unless explicitly overridden.
 
 <p align="center"><img src="./divider.svg" width="100%"/></p>
 
