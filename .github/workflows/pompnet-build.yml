@@ -107,7 +107,6 @@ jobs:
           # Boot the original Jinx package and create real legacy-format panel data.
           docker build --tag jinx-source:ci ./source-jinx
           docker run -d --name jinx-legacy-ci \
-            -p 127.0.0.1:8081:8080 \
             -e PORT=8080 -e RAILWAY_PUBLIC_DOMAIN=localhost \
             -e XUI_USERNAME=ciadmin -e XUI_PASSWORD="$CI_PANEL_PASSWORD" \
             -v "$DATA_DIR:/etc/x-ui" jinx-source:ci
@@ -131,13 +130,13 @@ jobs:
 
           ready=0
           for i in $(seq 1 90); do
-            code="$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:8081/superjinx/ || true)"
+            code="$(docker exec jinx-legacy-ci curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/superjinx/ 2>/dev/null || true)"
             if [ "$code" = "200" ]; then ready=1; break; fi
             sleep 2
           done
           test "$ready" = "1"
 
-          old_login="$(curl -fsS -X POST http://127.0.0.1:8081/superjinx/login \
+          old_login="$(docker exec jinx-legacy-ci curl -fsS -X POST http://127.0.0.1:8080/superjinx/login \
             -H 'Content-Type: application/json' \
             --data "{\"username\":\"ciadmin\",\"password\":\"$CI_PANEL_PASSWORD\",\"twoFactorCode\":\"\"}")"
           echo "$old_login" | grep -q '"success":true'
@@ -157,7 +156,6 @@ jobs:
           # Stop the old image, retain its mounted database, then boot the POMP NET image.
           docker rm -f jinx-legacy-ci >/dev/null
           docker run -d --name pompnet-upgrade-ci \
-            -p 127.0.0.1:8081:8080 \
             -e PORT=8080 -e RAILWAY_PUBLIC_DOMAIN=localhost \
             -e XUI_USERNAME=ciadmin -e XUI_PASSWORD="$CI_PANEL_PASSWORD" \
             -v "$DATA_DIR:/etc/x-ui" pompnet-jinx-panel:ci || {
@@ -169,7 +167,7 @@ jobs:
 
           ready=0
           for i in $(seq 1 90); do
-            if curl -fsS http://127.0.0.1:8081/healthz 2>/dev/null | grep -q 'ok'; then ready=1; break; fi
+            if docker exec pompnet-upgrade-ci curl -fsS http://127.0.0.1:8080/healthz 2>/dev/null | grep -q 'ok'; then ready=1; break; fi
             sleep 2
           done
           if [ "$ready" != "1" ]; then
@@ -182,11 +180,12 @@ jobs:
             exit 1
           fi
 
-          panel_code="$(curl -sS -o "$RUNNER_TEMP/upgraded-panel.html" -w '%{http_code}' http://127.0.0.1:8081/superjinx/)"
+          panel_code="$(docker exec pompnet-upgrade-ci curl -sS -o /tmp/upgraded-panel.html -w '%{http_code}' http://127.0.0.1:8080/superjinx/)"
+          docker cp pompnet-upgrade-ci:/tmp/upgraded-panel.html "$RUNNER_TEMP/upgraded-panel.html"
           test "$panel_code" = "200"
           grep -q 'POMP NET MOHAMMAD' "$RUNNER_TEMP/upgraded-panel.html"
 
-          new_login="$(curl -fsS -X POST http://127.0.0.1:8081/superjinx/login \
+          new_login="$(docker exec pompnet-upgrade-ci curl -fsS -X POST http://127.0.0.1:8080/superjinx/login \
             -H 'Content-Type: application/json' \
             --data "{\"username\":\"ciadmin\",\"password\":\"$CI_PANEL_PASSWORD\",\"twoFactorCode\":\"\"}")"
           echo "$new_login" | grep -q '"success":true'
@@ -202,7 +201,7 @@ jobs:
           test "$(sqlite3 "$DATA_DIR/x-ui.db" 'PRAGMA integrity_check;')" = "ok"
           test "$(find "$DATA_DIR/backups" -maxdepth 1 -name 'x-ui-*.db' | wc -l)" -ge 1
 
-          sub_response="$(curl -fsS "http://127.0.0.1:8081/sub/$old_sub_id")"
+          sub_response="$(docker exec pompnet-upgrade-ci curl -fsS "http://127.0.0.1:8080/sub/$old_sub_id")"
           if ! printf '%s' "$sub_response" | grep -q 'vless://'; then
             printf '%s' "$sub_response" | base64 -d | grep -q 'vless://'
           fi
