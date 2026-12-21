@@ -32,7 +32,25 @@ PANEL_PATH=$(secret panelpath "${XUI_PANEL_PATH:-pompnet}" 16)
 SUB_PATH=$(secret subpath "${XUI_SUB_PATH:-sub}" 12)
 export PANEL_PATH SUB_PATH WS_PATH="${WS_PATH:-/pomp-ws}" XHTTP_PATH="${XHTTP_PATH:-/pomp-xhttp}"
 
-/app/x-ui migrate >/dev/null 2>&1 || true   # creates schema + default user
+if [ -s "$DB" ]; then
+  BACKUP="/etc/x-ui/x-ui.db.pre-pompnet.$(date -u +%Y%m%dT%H%M%SZ).bak"
+  sqlite3 "$DB" ".backup '$BACKUP'"
+  chmod 600 "$BACKUP"
+  sqlite3 "$BACKUP" "PRAGMA integrity_check;" | grep -qx "ok" || {
+    echo "POMP NET: database backup integrity check failed; startup stopped before migration." >&2
+    exit 1
+  }
+  echo "==> POMP NET database backup verified: $BACKUP"
+fi
+
+if ! /app/x-ui migrate; then
+  echo "POMP NET: database migration failed; startup stopped. The pre-migration backup is retained." >&2
+  exit 1
+fi
+sqlite3 "$DB" "PRAGMA integrity_check;" | grep -qx "ok" || {
+  echo "POMP NET: database integrity check failed after migration; startup stopped." >&2
+  exit 1
+}
 
 # Always: panel/sub listen locally behind caddy; sub URL follows Railway domain
 /app/x-ui setting -port 2053 -listenIP 127.0.0.1 -webBasePath "/$PANEL_PATH/" >/dev/null
@@ -70,19 +88,19 @@ if [ "$(q "SELECT COUNT(*) FROM inbounds WHERE tag IN ('inbound-jinx-ws','inboun
     local IID; IID=$(q "SELECT id FROM inbounds WHERE tag='$3';")
     q "INSERT INTO client_traffics(inbound_id,enable,email,up,down,all_time,expiry_time,total,reset,last_online) VALUES($IID,1,'$5',0,0,0,0,0,0,0);"
   }
-  ins 10001 'POMP NET MOHAMMAD WS' inbound-pompnet-ws "$WS" jinx
-  ins 10002 'POMP NET MOHAMMAD XHTTP' inbound-pompnet-xhttp "$XH" jinx-x
+  ins 10001 'POMP NET MOHAMMAD WS' inbound-pompnet-ws "$WS" pompnet
+  ins 10002 'POMP NET MOHAMMAD XHTTP' inbound-pompnet-xhttp "$XH" pompnet-x
   # Printed ONCE (first seed only) – afterwards read it in the panel (client -> QR/info)
   echo "==> Seeded. Sub: https://$DOMAIN/$SUB_PATH/$SUBID"
 fi
 
 # Keep externalProxy host in sync with the current Railway domain (seed may have used "localhost")
 if [ "$DOMAIN" != "localhost" ]; then
-  q "UPDATE inbounds SET stream_settings=json_set(stream_settings,'\$.externalProxy[0].dest','$DOMAIN') WHERE tag IN ('inbound-jinx-ws','inbound-jinx-xhttp') AND json_valid(stream_settings) AND json_type(stream_settings,'\$.externalProxy[0]') IS NOT NULL;"
+  q "UPDATE inbounds SET stream_settings=json_set(stream_settings,'\$.externalProxy[0].dest','$DOMAIN') WHERE tag IN ('inbound-jinx-ws','inbound-jinx-xhttp','inbound-pompnet-ws','inbound-pompnet-xhttp') AND json_valid(stream_settings) AND json_type(stream_settings,'\$.externalProxy[0]') IS NOT NULL;"
 fi
 rm -f /etc/x-ui/superjinx-subid   # old versions stored the sub id in plain text
 
-echo "==> POMP NET MOHAMMAD Panel: https://$DOMAIN/$PANEL_PATH/  (login: admin / admin)"
+echo "==> POMP NET MOHAMMAD Panel: https://$DOMAIN/$PANEL_PATH/"
 
 /app/x-ui &
 XUI=$!
