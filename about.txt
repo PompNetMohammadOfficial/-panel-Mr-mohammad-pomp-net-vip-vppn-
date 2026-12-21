@@ -1,0 +1,9 @@
+Description:
+⚡ POMP NET MOHAMMAD — POMP NET MOHAMMAD branded control panel, one-click Railway deploy behind Caddy. VLESS WS /pomp-ws + XHTTP /pomp-xhttp inbounds, auto subscription. Fast · Free · Secure. Free panels & configs 👉 t.me/pompnet
+
+Website:
+https://t.me/pompnet
+(or your GitHub Pages URL: https://<user>.github.io/<repo>/)
+
+Topics:
+xray, vless, xhttp, websocket, v2ray, railway, caddy, proxy, vpn, subscription, telegram, pomp-net, docker, self-hosted

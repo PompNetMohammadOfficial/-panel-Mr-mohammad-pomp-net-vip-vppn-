@@ -1,0 +1,218 @@
+name: POMP NET panel build
+on:
+  push:
+    branches:
+      - pompnet/jinx-full-source-transfer
+      - pompnet/final-brand-review
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  docker-build-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate entrypoint shell syntax
+        run: bash -n entrypoint.sh
+      - name: Verify required templates and legal notices
+        run: |
+          test -s login.html
+          test -s index.html
+          test -s subpage.html
+          test -s sjTelegram.html
+          test -s LICENSE
+          test -s NOTICE
+          grep -q 'POMP NET MOHAMMAD' login.html
+          grep -q 'HttpUtil.post.*\/login' login.html
+          grep -q 'Super Jinx — https://t.me/Super_Jinx' NOTICE
+      - name: Validate Caddy configuration
+        run: |
+          docker run --rm \
+            -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            -e PORT=8080 -e PANEL_PATH=pompnetpanel -e PANEL_PORT=2053 \
+            -e WS_PATH=/pomp-ws -e WS_PORT=10001 \
+            -e XHTTP_PATH=/pomp-xhttp -e XHTTP_PORT=10002 \
+            -e SUB_PATH=sub -e SUB_JSON_PATH=sub-json -e SUB_CLASH_PATH=sub-clash -e SUB_PORT=2096 \
+            caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+      - name: Build panel image
+        run: docker build --pull --tag pompnet-jinx-panel:ci .
+      - name: Run login, subscription and persistence smoke tests
+        env:
+          CI_PANEL_PASSWORD: "PompNet-CI-Only-Password-948271!"
+        run: |
+          set -euo pipefail
+          DATA_DIR="$RUNNER_TEMP/pompnet-ci-data"
+          mkdir -p "$DATA_DIR"
+          docker run -d --name pompnet-ci-panel \
+            -p 127.0.0.1:8080:8080 \
+            -e PORT=8080 -e RAILWAY_PUBLIC_DOMAIN=localhost \
+            -e XUI_USERNAME=ciadmin -e XUI_PASSWORD="$CI_PANEL_PASSWORD" \
+            -v "$DATA_DIR:/etc/x-ui" pompnet-jinx-panel:ci
+          cleanup() {
+            docker logs pompnet-ci-panel 2>&1 | tail -n 100 || true
+            docker rm -f pompnet-ci-panel >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          ready=0
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8080/healthz >/dev/null 2>&1; then ready=1; break; fi
+            sleep 2
+          done
+          test "$ready" = "1"
+          curl -fsS http://127.0.0.1:8080/healthz | grep -q 'ok'
+          panel_code="$(curl -sS -o "$RUNNER_TEMP/panel.html" -w '%{http_code}' http://127.0.0.1:8080/pompnetpanel/)"
+          echo "Panel HTTP status: $panel_code"
+          head -c 500 "$RUNNER_TEMP/panel.html" || true
+          test "$panel_code" = "200"
+          grep -q 'POMP NET MOHAMMAD' "$RUNNER_TEMP/panel.html"
+          login="$(curl -fsS -X POST http://127.0.0.1:8080/pompnetpanel/login \
+            -H 'Content-Type: application/json' \
+            --data "{\"username\":\"ciadmin\",\"password\":\"$CI_PANEL_PASSWORD\",\"twoFactorCode\":\"\"}")"
+          echo "$login" | grep -q '"success":true'
+          inbound_count="$(docker exec pompnet-ci-panel sqlite3 /etc/x-ui/x-ui.db "SELECT COUNT(*) FROM inbounds WHERE tag IN ('inbound-jinx-ws','inbound-jinx-xhttp');")"
+          test "$inbound_count" = "2"
+          sub_id="$(docker exec pompnet-ci-panel sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(settings,'$.clients[0].subId') FROM inbounds WHERE tag='inbound-jinx-ws' LIMIT 1;")"
+          test -n "$sub_id"
+          sub_response="$(curl -fsS "http://127.0.0.1:8080/sub/$sub_id")"
+          if ! printf '%s' "$sub_response" | grep -q 'vless://'; then
+            printf '%s' "$sub_response" | base64 -d | grep -q 'vless://'
+          fi
+          docker stop pompnet-ci-panel >/dev/null
+          docker start pompnet-ci-panel >/dev/null
+          ready=0
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8080/healthz >/dev/null 2>&1; then ready=1; break; fi
+            sleep 2
+          done
+          test "$ready" = "1"
+          persisted_sub_id="$(docker exec pompnet-ci-panel sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(settings,'$.clients[0].subId') FROM inbounds WHERE tag='inbound-jinx-ws' LIMIT 1;")"
+          test "$persisted_sub_id" = "$sub_id"
+          test "$(docker exec pompnet-ci-panel sqlite3 /etc/x-ui/x-ui.db 'PRAGMA integrity_check;')" = "ok"
+          test "$(docker exec pompnet-ci-panel sh -c 'ls /etc/x-ui/backups/x-ui-*.db 2>/dev/null | wc -l')" -ge 1
+
+      - name: Checkout original Jinx deployment package for upgrade test
+        uses: actions/checkout@v4
+        with:
+          repository: PompNetMohammadOfficial/Jinx_3x-ui
+          ref: main
+          path: source-jinx
+      - name: Test upgrade from existing Jinx database
+        env:
+          CI_PANEL_PASSWORD: "PompNet-CI-Only-Password-948271!"
+        run: |
+          set -euo pipefail
+          DATA_DIR="$RUNNER_TEMP/pompnet-upgrade-data"
+          mkdir -p "$DATA_DIR"
+
+          # Boot the original Jinx package and create real legacy-format panel data.
+          docker build --tag jinx-source:ci ./source-jinx
+          docker run -d --name jinx-legacy-ci \
+            -e PORT=8080 -e RAILWAY_PUBLIC_DOMAIN=localhost \
+            -e XUI_USERNAME=ciadmin -e XUI_PASSWORD="$CI_PANEL_PASSWORD" \
+            -v "$DATA_DIR:/etc/x-ui" jinx-source:ci
+          cleanup() {
+            rc=$?
+            set +e
+            for name in jinx-legacy-ci pompnet-upgrade-ci; do
+              if docker inspect "$name" >/dev/null 2>&1; then
+                echo "===== FINAL CONTAINER STATE: $name ====="
+                docker inspect "$name" --format '{{json .State}}'
+                docker logs "$name" 2>&1 | tail -n 160
+              else
+                echo "===== CONTAINER NOT CREATED OR ALREADY REMOVED: $name ====="
+              fi
+            done
+            docker ps -a
+            docker rm -f jinx-legacy-ci pompnet-upgrade-ci >/dev/null 2>&1
+            exit "$rc"
+          }
+          trap cleanup EXIT
+
+          # Jinx creates a random panel base path and persists it in the shared volume.
+          old_panel_path="$(docker exec jinx-legacy-ci sh -c 'tr -cd "A-Za-z0-9_-" < /etc/x-ui/superjinx-panelpath')"
+          test -n "$old_panel_path"
+          echo "Detected original Jinx panel base path: /$old_panel_path/"
+
+          ready=0
+          for i in $(seq 1 90); do
+            code="$(docker exec jinx-legacy-ci curl -sS -L -o /tmp/jinx-readiness.html -w '%{http_code}' http://127.0.0.1:2053/$old_panel_path/ 2>/dev/null || true)"
+            if [ "$code" = "200" ]; then ready=1; break; fi
+            sleep 2
+          done
+          if [ "$ready" != "1" ]; then
+            echo "::error::Original panel backend did not return HTTP 200 at /$old_panel_path/ (last status: $code)"
+            docker exec jinx-legacy-ci sh -c "curl -sS -D - -o /tmp/jinx-probe-body http://127.0.0.1:2053/$old_panel_path/ || true; head -c 1000 /tmp/jinx-probe-body 2>/dev/null || true" || true
+            exit 1
+          fi
+
+          old_login="$(docker exec jinx-legacy-ci curl -fsS -X POST http://127.0.0.1:2053/$old_panel_path/login \
+            -H 'Content-Type: application/json' \
+            --data "{\"username\":\"ciadmin\",\"password\":\"$CI_PANEL_PASSWORD\",\"twoFactorCode\":\"\"}")"
+          echo "Legacy login response: $old_login"
+          echo "$old_login" | grep -q '"success":true'
+
+          old_count="$(docker exec jinx-legacy-ci sqlite3 /etc/x-ui/x-ui.db "SELECT COUNT(*) FROM inbounds WHERE tag IN ('inbound-jinx-ws','inbound-jinx-xhttp');")"
+          echo "Legacy inbound count: $old_count"
+          test "$old_count" = "2"
+          old_uuid="$(docker exec jinx-legacy-ci sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(settings,'$.clients[0].id') FROM inbounds WHERE tag='inbound-jinx-ws';")"
+          old_sub_id="$(docker exec jinx-legacy-ci sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(settings,'$.clients[0].subId') FROM inbounds WHERE tag='inbound-jinx-ws';")"
+          old_ws_path="$(docker exec jinx-legacy-ci sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(stream_settings,'$.wsSettings.path') FROM inbounds WHERE tag='inbound-jinx-ws';")"
+          echo "Legacy UUID present: $([ -n "$old_uuid" ] && echo yes || echo no)"
+          echo "Legacy subscription ID present: $([ -n "$old_sub_id" ] && echo yes || echo no)"
+          echo "Legacy WS path: $old_ws_path"
+          test -n "$old_uuid" && test -n "$old_sub_id"
+          test "$old_ws_path" = "/jinx"
+
+          # Stop the old image, retain its mounted database, then boot the POMP NET image.
+          docker rm -f jinx-legacy-ci >/dev/null
+          docker run -d --name pompnet-upgrade-ci \
+            -e PORT=8080 -e RAILWAY_PUBLIC_DOMAIN=localhost \
+            -e XUI_USERNAME=ciadmin -e XUI_PASSWORD="$CI_PANEL_PASSWORD" \
+            -v "$DATA_DIR:/etc/x-ui" pompnet-jinx-panel:ci || {
+              echo "::error::docker could not create the POMP NET upgrade container"
+              docker ps -a
+              exit 1
+            }
+          docker inspect pompnet-upgrade-ci --format 'POMP NET container state: {{json .State}}'
+
+          ready=0
+          for i in $(seq 1 90); do
+            if docker exec pompnet-upgrade-ci curl -fsS http://127.0.0.1:8080/healthz 2>/dev/null | grep -q 'ok'; then ready=1; break; fi
+            sleep 2
+          done
+          if [ "$ready" != "1" ]; then
+            echo "::error::POMP NET did not become healthy after the Jinx database upgrade."
+            docker ps -a
+            docker inspect pompnet-upgrade-ci --format '{{json .State}}' || true
+            docker logs pompnet-upgrade-ci 2>&1 | tail -n 200 || true
+            echo "Legacy database files:"
+            find "$DATA_DIR" -maxdepth 2 -type f -printf '%p %s bytes\\n' || true
+            exit 1
+          fi
+
+          panel_code="$(docker exec pompnet-upgrade-ci curl -sS -o /tmp/upgraded-panel.html -w '%{http_code}' http://127.0.0.1:8080/$old_panel_path/)"
+          docker cp pompnet-upgrade-ci:/tmp/upgraded-panel.html "$RUNNER_TEMP/upgraded-panel.html"
+          test "$panel_code" = "200"
+          grep -q 'POMP NET MOHAMMAD' "$RUNNER_TEMP/upgraded-panel.html"
+
+          new_login="$(docker exec pompnet-upgrade-ci curl -fsS -X POST http://127.0.0.1:8080/$old_panel_path/login \
+            -H 'Content-Type: application/json' \
+            --data "{\"username\":\"ciadmin\",\"password\":\"$CI_PANEL_PASSWORD\",\"twoFactorCode\":\"\"}")"
+          echo "$new_login" | grep -q '"success":true'
+
+          new_count="$(docker exec pompnet-upgrade-ci sqlite3 /etc/x-ui/x-ui.db "SELECT COUNT(*) FROM inbounds WHERE tag IN ('inbound-jinx-ws','inbound-jinx-xhttp');")"
+          new_uuid="$(docker exec pompnet-upgrade-ci sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(settings,'$.clients[0].id') FROM inbounds WHERE tag='inbound-jinx-ws';")"
+          new_sub_id="$(docker exec pompnet-upgrade-ci sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(settings,'$.clients[0].subId') FROM inbounds WHERE tag='inbound-jinx-ws';")"
+          new_ws_path="$(docker exec pompnet-upgrade-ci sqlite3 /etc/x-ui/x-ui.db "SELECT json_extract(stream_settings,'$.wsSettings.path') FROM inbounds WHERE tag='inbound-jinx-ws';")"
+          test "$new_count" = "2"
+          test "$new_uuid" = "$old_uuid"
+          test "$new_sub_id" = "$old_sub_id"
+          test "$new_ws_path" = "$old_ws_path"
+          test "$(docker exec pompnet-upgrade-ci sqlite3 /etc/x-ui/x-ui.db 'PRAGMA integrity_check;')" = "ok"
+          test "$(docker exec pompnet-upgrade-ci sh -c "find /etc/x-ui/backups -maxdepth 1 -name 'x-ui-*.db' | wc -l")" -ge 1
+
+          sub_response="$(docker exec pompnet-upgrade-ci curl -fsS "http://127.0.0.1:8080/sub/$old_sub_id")"
+          if ! printf '%s' "$sub_response" | grep -q 'vless://'; then
+            printf '%s' "$sub_response" | base64 -d | grep -q 'vless://'
+          fi
