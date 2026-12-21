@@ -136,16 +136,10 @@ jobs:
           done
           test "$ready" = "1"
 
-          # The original Jinx image seeds its own default account; read the
-          # documented test credentials from its startup banner instead of
-          # assuming XUI_USERNAME/XUI_PASSWORD are honored by that image.
-          login_pair="$(docker logs jinx-legacy-ci 2>&1 | sed -n 's/.*login: //p' | tail -n 1)"
-          old_user="${login_pair%% / *}"
-          old_pass="${login_pair#* / }"
-          test -n "$old_user" && test -n "$old_pass" && test "$old_pass" != "$login_pair"
           old_login="$(docker exec jinx-legacy-ci curl -fsS -X POST http://127.0.0.1:8080/superjinx/login \
             -H 'Content-Type: application/json' \
-            --data "{\"username\":\"$old_user\",\"password\":\"$old_pass\",\"twoFactorCode\":\"\"}")"
+            --data "{\"username\":\"ciadmin\",\"password\":\"$CI_PANEL_PASSWORD\",\"twoFactorCode\":\"\"}")"
+          echo "Legacy login response: $old_login"
           echo "$old_login" | grep -q '"success":true'
 
           old_count="$(sqlite3 "$DATA_DIR/x-ui.db" "SELECT COUNT(*) FROM inbounds WHERE tag IN ('inbound-jinx-ws','inbound-jinx-xhttp');")"
