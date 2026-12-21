@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="./banner.svg" alt="POMP NET MOHAMMAD" width="100%"/>
+<img src="./pompnet-mohammad-banner.svg" alt="POMP NET MOHAMMAD" width="100%"/>
 
-<img src="./emblem.svg" alt="POMP NET emblem" width="160"/>
+<img src="./pompnet-mohammad-emblem.svg" alt="POMP NET emblem" width="160"/>
 
 <a href="https://t.me/pompnet"><img src="https://readme-typing-svg.demolab.com?font=Vazirmatn&weight=700&size=26&duration=2800&pause=700&color=00F0FF&center=true&vCenter=true&width=800&height=50&lines=%E2%9A%A1+POMP+NET+MOHAMMAD+%E2%80%94+Fast.+Free.+Secure.;POMP NET+never+sleeps.+Your+connection+never+drops.;POMP+NET+MOHAMMAD+%C2%B7+One-click+deployment;VLESS+WS+%2Fpomp-ws+%C2%B7+XHTTP+%2Fpomp-xhttp;Join+%40pompnet+on+Telegram+%F0%9F%9A%80" alt="Typing SVG"/></a>
 
@@ -12,7 +12,7 @@
 [![Railway](https://img.shields.io/badge/Deploy-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://railway.com/new)
 [![Xray](https://img.shields.io/badge/Xray-VLESS_WS_%7C_XHTTP-7C3AED?style=for-the-badge)](https://github.com/XTLS/Xray-core)
 [![Caddy](https://img.shields.io/badge/Caddy-reverse_proxy-1F88C0?style=for-the-badge&logo=caddy&logoColor=white)](https://caddyserver.com)
-[![License](https://img.shields.io/badge/License-GPL--3.0-00F0FF?style=for-the-badge)](https://github.com/MHSanaei/3x-ui/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/License-GPL--3.0-00F0FF?style=for-the-badge)](LICENSE)
 
 <br/>
 
@@ -20,7 +20,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new)
 
-<img src="./divider.svg" width="100%"/>
+<img src="./pompnet-mohammad-divider.svg" width="100%"/>
 
 </div>
 
@@ -78,7 +78,7 @@
 
 </div>
 
-<p align="center"><img src="./divider.svg" width="100%"/></p>
+<p align="center"><img src="./pompnet-mohammad-divider.svg" width="100%"/></p>
 
 ## 🦄 The POMP NET Story
 
@@ -127,13 +127,13 @@ Everything on a single port (`$PORT`):
 > [!WARNING]
 > On a fresh install, a random strong password is generated and printed once in the startup logs. Set `XUI_USERNAME` and `XUI_PASSWORD` to provide your own credentials. Existing database credentials are preserved unless explicitly overridden.
 
-<p align="center"><img src="./divider.svg" width="100%"/></p>
+<p align="center"><img src="./pompnet-mohammad-divider.svg" width="100%"/></p>
 
 <div dir="rtl">
 
 ## © POMP NET MOHAMMAD — حق نشر
 
-این پروژه بر پایهٔ [3x-ui](https://github.com/MHSanaei/3x-ui) و تحت مجوز **GPL-3.0** منتشر شده است ([LICENSE](LICENSE) · [NOTICE](NOTICE)).
+این توزیع با مجوز **GPL-3.0** منتشر می‌شود. متن مجوز و انتساب‌های الزامی اجزای متن‌باز در فایل‌های [LICENSE](LICENSE) و [NOTICE](NOTICE) نگهداری شده‌اند.
 - استفاده، تغییر و بازنشر آزاد است ✅
 - اما در هر فورک یا کپی باید **نام POMP NET MOHAMMAD، لینک کانال [t.me/pompnet](https://t.me/pompnet) و اعتبار (credit)** حفظ شود — این یک شرط افزوده طبق بند ۷(ب) GPL-3.0 برای بخش‌های افزودهٔ POMP NET MOHAMMAD است.
 - حذف اعلان‌های حق نشر/مجوز یا فایل NOTICE با شرایط مجوز مغایر است.
@@ -142,18 +142,18 @@ Everything on a single port (`$PORT`):
 
 ## © POMP NET MOHAMMAD — Copyright
 
-Based on [3x-ui](https://github.com/MHSanaei/3x-ui), released under **GPL-3.0** ([LICENSE](LICENSE) · [NOTICE](NOTICE)).
+This distribution is released under **GPL-3.0**. Required third-party attribution is preserved in [LICENSE](LICENSE) and [NOTICE](NOTICE).
 - You are free to use, modify and redistribute ✅
 - Forks/copies must keep the **POMP NET MOHAMMAD name, the channel link [t.me/pompnet](https://t.me/pompnet) and the credit** — an additional attribution term under GPL-3.0 §7(b) covering the POMP NET MOHAMMAD additions.
 - Removing copyright/license notices or the NOTICE file breaks the license's notice-preservation terms.
 
 <div align="center">
 
-<img src="./divider.svg" width="100%"/>
+<img src="./pompnet-mohammad-divider.svg" width="100%"/>
 
-<img src="./h-join-pompnet.svg" width="80%"/>
+<img src="./pompnet-mohammad-join.svg" width="80%"/>
 
-<img src="./emblem.svg" width="110"/>
+<img src="./pompnet-mohammad-emblem.svg" width="110"/>
 
 ### برای پنل‌های بیشتر، کانفیگ و پنل‌های رایگان، همین حالا به کانال ما بپیوندید 👉 [@pompnet](https://t.me/pompnet)
 ### For more panels and free panels & configs, join our channel 👉 [@pompnet](https://t.me/pompnet)
@@ -167,4 +167,4 @@ Based on [3x-ui](https://github.com/MHSanaei/3x-ui), released under **GPL-3.0** 
 
 ## Legal attribution
 
-This distribution preserves the required upstream attribution and license notices in `NOTICE` and `LICENSE`.
+Required third-party attribution and license notices are preserved in `NOTICE` and `LICENSE`.
