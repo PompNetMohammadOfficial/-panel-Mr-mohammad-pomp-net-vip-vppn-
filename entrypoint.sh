@@ -23,6 +23,11 @@ set_kv() { # key value (value must not contain single quotes)
     q "UPDATE settings SET value='$2' WHERE key='$1';"
   fi
 }
+set_default_kv() {
+  if [ "$(q "SELECT COUNT(*) FROM settings WHERE key='$1';")" = "0" ]; then
+    q "INSERT INTO settings(key,value) VALUES('$1','$2');"
+  fi
+}
 
 GENPW=0
 if [ -z "$P" ] && [ ! -s "$DB" ]; then P=$(rnd 32); GENPW=1; fi
@@ -70,15 +75,15 @@ export PANEL_PATH SUB_PATH SUB_JSON_PATH SUB_CLASH_PATH SUB_PORT PANEL_PORT WS_P
 
 # Always: panel/sub listen locally behind caddy; sub URL follows Railway domain
 /app/x-ui setting -port "$PANEL_PORT" -listenIP 127.0.0.1 -webBasePath "/$PANEL_PATH/" >/dev/null
-set_kv subEnable true
-set_kv subListen 127.0.0.1
+set_default_kv subEnable true
+set_default_kv subListen 127.0.0.1
 set_kv subPort "$SUB_PORT"
 set_kv subPath "/$SUB_PATH/"
 set_kv subJsonPath "/$SUB_JSON_PATH/"
 set_kv subClashPath "/$SUB_CLASH_PATH/"
 set_kv subURI "https://$DOMAIN/$SUB_PATH/"
-set_kv subJsonURI "https://$DOMAIN/$SUB_PATH-json/"
-set_kv subClashURI "https://$DOMAIN/$SUB_PATH-clash/"
+set_kv subJsonURI "https://$DOMAIN/$SUB_JSON_PATH/"
+set_kv subClashURI "https://$DOMAIN/$SUB_CLASH_PATH/"
 set_kv subDomain "$DOMAIN"
 
 if [ -n "$P" ]; then   # first boot (random pw) or XUI_PASSWORD set
