@@ -12,9 +12,14 @@ P="${XUI_PASSWORD:-}"
 
 rnd() { head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' | cut -c1-"$1"; }
 # Persisted secret, overridable by env: keyfile envvalue length
-secret() { local f=/etc/x-ui/superjinx-$1 v="${2:-}"
-  if [ -n "$v" ]; then printf '%s' "$v" > "$f"; elif [ ! -s "$f" ]; then rnd "$3" > "$f"; fi
-  tr -cd 'A-Za-z0-9_-' < "$f"; }
+secret() { local f="/etc/x-ui/pompnet-$1" old="/etc/x-ui/superjinx-$1" v="${2:-}"
+  if [ -n "$v" ]; then
+    printf '%s' "$v" > "$f"
+  elif [ ! -s "$f" ]; then
+    if [ -s "$old" ]; then cp "$old" "$f"; else rnd "$3" > "$f"; fi
+  fi
+  tr -cd 'A-Za-z0-9_-' < "$f"
+}
 q() { sqlite3 "$DB" "$1"; }
 set_kv() { # key value (value must not contain single quotes)
   if [ "$(q "SELECT COUNT(*) FROM settings WHERE key='$1';")" = "0" ]; then
@@ -95,10 +100,14 @@ if [ "$(q "SELECT COUNT(*) FROM inbounds WHERE tag IN ('inbound-jinx-ws','inboun
 fi
 
 # Keep externalProxy host in sync with the current Railway domain (seed may have used "localhost")
+# Normalize only known legacy Jinx labels; preserve inbound IDs, tags, client UUIDs and subIds.
+q "UPDATE inbounds SET remark='POMP NET MOHAMMAD WS' WHERE tag='inbound-jinx-ws' AND remark IN ('@Super_Jinx','Super Jinx','Jinx WS');"
+q "UPDATE inbounds SET remark='POMP NET MOHAMMAD XHTTP' WHERE tag='inbound-jinx-xhttp' AND remark IN ('@Super_Jinx XHTTP','Super Jinx XHTTP','Jinx XHTTP');"
+
 if [ "$DOMAIN" != "localhost" ]; then
   q "UPDATE inbounds SET stream_settings=json_set(stream_settings,'\$.externalProxy[0].dest','$DOMAIN') WHERE tag IN ('inbound-jinx-ws','inbound-jinx-xhttp','inbound-pompnet-ws','inbound-pompnet-xhttp') AND json_valid(stream_settings) AND json_type(stream_settings,'\$.externalProxy[0]') IS NOT NULL;"
 fi
-rm -f /etc/x-ui/superjinx-subid   # old versions stored the sub id in plain text
+
 
 echo "==> POMP NET MOHAMMAD Panel: https://$DOMAIN/$PANEL_PATH/"
 
