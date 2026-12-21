@@ -1,9 +1,9 @@
 Description:
-⚡ POMP NET MOHAMMAD — 3x-ui v2.9.4 with the POMP NET MOHAMMAD banner, one-click Railway deploy behind Caddy. VLESS WS /jinx + XHTTP /jinx-x inbounds, auto subscription. Fast · Free · Secure. Free panels & configs 👉 t.me/Super_POMP NET
+⚡ POMP NET MOHAMMAD — 3x-ui v2.9.4 with the POMP NET MOHAMMAD banner, one-click Railway deploy behind Caddy. VLESS WS /jinx + XHTTP /jinx-x inbounds, auto subscription. Fast · Free · Secure. Free panels & configs 👉 t.me/pompnet
 
 Website:
-https://t.me/Super_POMP NET
+https://t.me/pompnet
 (or your GitHub Pages URL: https://<user>.github.io/<repo>/)
 
 Topics:
-3x-ui, xray, vless, xhttp, websocket, v2ray, railway, caddy, proxy, vpn, subscription, telegram, super-jinx, docker, self-hosted
+3x-ui, xray, vless, xhttp, websocket, v2ray, railway, caddy, proxy, vpn, subscription, telegram, pomp-net, docker, self-hosted
