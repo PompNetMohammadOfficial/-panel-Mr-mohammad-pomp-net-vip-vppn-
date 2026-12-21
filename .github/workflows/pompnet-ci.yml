@@ -30,7 +30,10 @@ jobs:
           grep -Fq 'pompnet-heartbeat' login.html
           grep -Fq 'POMP NET MOHAMMAD' sjTelegram.html
           grep -Fq 'qrious2.min.js' subpage.html
+          grep -Fq 'POMP NET MOHAMMAD' index.html
           grep -Fq 'COPY login.html web/html/login.html' Dockerfile
+          grep -Fq 'COPY aSidebar.html web/html/component/aSidebar.html' Dockerfile
+          grep -Fq 'pompnet-sidebar-brand' aSidebar.html
           grep -Fq 'inbound-pompnet-ws' entrypoint.sh
           grep -Fq 'inbound-jinx-ws' entrypoint.sh
           grep -Fq 'PRAGMA integrity_check' entrypoint.sh
