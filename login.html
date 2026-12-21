@@ -7,7 +7,7 @@
 #login .pompnet-mark{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:18px;border:1px solid rgba(85,170,255,.65);background:linear-gradient(145deg,#101d36,#17102e);color:#8bcfff;font-weight:900;font-size:1.15rem;letter-spacing:-2px;box-shadow:0 0 28px rgba(0,135,255,.22)}
 #login .pompnet-name{margin-top:.7rem;font-size:1.16rem;font-weight:900;letter-spacing:1.4px;color:#f4f7ff}
 #login .pompnet-name span{color:#8bcfff}
-#login .pompnet-heart{color:#ff405b;font-size:1.4rem;line-height:1;margin-top:.35rem;animation:pomp-heartbeat 1.25s infinite}
+#login .pompnet-heart{display:block;height:42px;margin-top:.35rem;color:#ff405b;line-height:1}#login .pompnet-heart svg{width:160px;height:42px;overflow:visible}#login .pompnet-ecg{fill:none;stroke:#ff405b;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:240;stroke-dashoffset:240;filter:drop-shadow(0 0 5px #ff405b);animation:pomp-ecg-line 2s linear infinite}#login .pompnet-heart-shape{fill:#ff405b;stroke:#ff9aaa;stroke-width:1;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 7px #ff405b);animation:pomp-heartbeat 1.25s infinite}@keyframes pomp-ecg-line{to{stroke-dashoffset:0}}
 #login .pompnet-welcome{margin:.8rem 0 .45rem;color:#edf3ff;font-size:.98rem;font-weight:800;line-height:1.9}
 #login .pompnet-tagline{margin:0;color:#9aaecb;font-size:.62rem;letter-spacing:1.2px;direction:ltr}
 #login .pompnet-credit{text-align:center;margin-top:1.2rem;color:#8292aa;font-size:.72rem;line-height:1.8}
@@ -46,7 +46,7 @@
             <section class="pompnet-brand" dir="rtl" aria-label="POMP NET MOHAMMAD">
               <div class="pompnet-mark">PN</div>
               <div class="pompnet-name">POMP NET <span>MOHAMMAD</span></div>
-              <div class="pompnet-heart" aria-hidden="true">♥</div>
+              <div class="pompnet-heart" aria-hidden="true"><svg viewBox="0 0 160 42" role="presentation"><path class="pompnet-ecg" d="M2 22 H34 L43 22 L51 12 L60 31 L69 4 L79 36 L88 22 H112"/><path class="pompnet-heart-shape" d="M137 35 C130 29 120 22 120 14 C120 4 133 1 137 11 C141 1 154 4 154 14 C154 22 144 29 137 35Z"/></svg></div>
               <p class="pompnet-welcome">سلام، به پنل اختصاصی POMP NET MOHAMMAD خوش آمدید ❤️</p>
               <p class="pompnet-tagline">NETWORK · AUTOMATION · DIGITAL ENGINEERING</p>
             </section>
