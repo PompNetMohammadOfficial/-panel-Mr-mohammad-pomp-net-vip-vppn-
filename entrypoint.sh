@@ -30,7 +30,7 @@ if [ -z "$P" ] && [ ! -f "$DB" ]; then P=admin; GENPW=1; fi
 # Non-guessable paths (persisted in the volume; override with env vars)
 PANEL_PATH=$(secret panelpath "${XUI_PANEL_PATH:-pompnetpanel}" 16)
 SUB_PATH=$(secret subpath "${XUI_SUB_PATH:-sub}" 12)
-export PANEL_PATH SUB_PATH WS_PATH="${WS_PATH:-/jinx}" XHTTP_PATH="${XHTTP_PATH:-/jinx-x}"
+export PANEL_PATH SUB_PATH WS_PATH="${WS_PATH:-/pomp-ws}" XHTTP_PATH="${XHTTP_PATH:-/pomp-xhttp}"
 
 /app/x-ui migrate >/dev/null 2>&1 || true   # creates schema + default user
 
@@ -82,7 +82,7 @@ if [ "$DOMAIN" != "localhost" ]; then
 fi
 rm -f /etc/x-ui/superjinx-subid   # old versions stored the sub id in plain text
 
-echo "==> Panel: https://$DOMAIN/$PANEL_PATH/  (login: admin / admin)"
+echo "==> Panel: https://$DOMAIN/$PANEL_PATH/  (use the configured admin credentials)"
 
 /app/x-ui &
 XUI=$!
