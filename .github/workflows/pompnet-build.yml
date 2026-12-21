@@ -130,7 +130,7 @@ jobs:
 
           ready=0
           for i in $(seq 1 90); do
-            code="$(docker exec jinx-legacy-ci curl -sS -L -o /tmp/jinx-readiness.html -w '%{http_code}' http://127.0.0.1:8080/superjinx/ 2>/dev/null || true)"
+            code="$(docker exec jinx-legacy-ci curl -sS -L -o /tmp/jinx-readiness.html -w '%{http_code}' http://127.0.0.1:8080/$old_panel_path/ 2>/dev/null || true)"
             if [ "$code" = "200" ]; then ready=1; break; fi
             sleep 2
           done
@@ -140,7 +140,7 @@ jobs:
             exit 1
           fi
 
-          old_login="$(docker exec jinx-legacy-ci curl -fsS -X POST http://127.0.0.1:8080/superjinx/login \
+          old_login="$(docker exec jinx-legacy-ci curl -fsS -X POST http://127.0.0.1:8080/$old_panel_path/login \
             -H 'Content-Type: application/json' \
             --data "{\"username\":\"ciadmin\",\"password\":\"$CI_PANEL_PASSWORD\",\"twoFactorCode\":\"\"}")"
           echo "Legacy login response: $old_login"
@@ -185,12 +185,12 @@ jobs:
             exit 1
           fi
 
-          panel_code="$(docker exec pompnet-upgrade-ci curl -sS -o /tmp/upgraded-panel.html -w '%{http_code}' http://127.0.0.1:8080/superjinx/)"
+          panel_code="$(docker exec pompnet-upgrade-ci curl -sS -o /tmp/upgraded-panel.html -w '%{http_code}' http://127.0.0.1:8080/$old_panel_path/)"
           docker cp pompnet-upgrade-ci:/tmp/upgraded-panel.html "$RUNNER_TEMP/upgraded-panel.html"
           test "$panel_code" = "200"
           grep -q 'POMP NET MOHAMMAD' "$RUNNER_TEMP/upgraded-panel.html"
 
-          new_login="$(docker exec pompnet-upgrade-ci curl -fsS -X POST http://127.0.0.1:8080/superjinx/login \
+          new_login="$(docker exec pompnet-upgrade-ci curl -fsS -X POST http://127.0.0.1:8080/$old_panel_path/login \
             -H 'Content-Type: application/json' \
             --data "{\"username\":\"ciadmin\",\"password\":\"$CI_PANEL_PASSWORD\",\"twoFactorCode\":\"\"}")"
           echo "$new_login" | grep -q '"success":true'
