@@ -22,6 +22,9 @@ jobs:
           test -s index.html
           test -s subpage.html
           test -s sjTelegram.html
+          test -s landing.html
+          ! grep -q "querySelectorAll('.sj-link').forEach" landing.html
+          ! grep -q "addEventListener(e, function(ev){ ev.preventDefault(); })" landing.html
           test -s LICENSE
           test -s NOTICE
           grep -q 'POMP NET MOHAMMAD' login.html

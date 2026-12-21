@@ -99,23 +99,11 @@ footer{text-align:center;padding:60px 0 30px}
   document.getElementById('wm').innerHTML = '⚡ ' + SJ.name + ' · <a href="' + SJ.url + '" target="_blank">' + SJ.h + '</a>';
   document.title = 'POMP NET MOHAMMAD · ' + SJ.h;
   console.log('%c' + SJ.name + ' %c' + SJ.url, 'color:#8b5cf6;font-size:28px;font-weight:900', 'color:#00f0ff;font-size:16px');
-  setInterval(function(){
-    document.querySelectorAll('.sj-link').forEach(function(a){ a.href = SJ.url; });
-    if (!document.getElementById('wm')) { var d = document.createElement('div'); d.className = 'wm'; d.id = 'wm'; d.innerHTML = '⚡ ' + SJ.name + ' · <a href="' + SJ.url + '">' + SJ.h + '</a>'; document.body.appendChild(d); }
-  }, 3000);
-
-  // Deterrents (not real protection)
-  ['contextmenu', 'selectstart', 'copy', 'cut', 'dragstart'].forEach(function(e){
-    document.addEventListener(e, function(ev){ ev.preventDefault(); });
-  });
-  document.addEventListener('keydown', function(e){
-    var k = (e.key || '').toLowerCase();
-    if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && (k === 'u' || k === 's' || k === 'c' || k === 'p')) ||
-        ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === 'i' || k === 'j' || k === 'c'))) { e.preventDefault(); }
-  });
+  // Each contact keeps its own destination (support, Telegram, Instagram, and YouTube).
+  // Do not rewrite links or block normal browser actions: neither is real access control.
 
   // Typing effect
-  var lines = ['⚡ ' + SJ.name + ' — سریع، رایگان، امن', 'Fast. Free. Secure. — ' + SJ.h, 'پمپ نت همیشه آنلاین است 🦄', 'One-click POMP NET MOHAMMAD 🚀'];
+  var lines = ['⚡ ' + SJ.name + ' — سریع، رایگان، امن', 'Fast. Free. Secure. — ' + SJ.h, 'مدیریت شبکه با هویت POMP NET MOHAMMAD 🦄', 'One-click POMP NET MOHAMMAD 🚀'];
   var el = document.getElementById('type'), li = 0, ci = 0, del = false;
   (function tick(){
     var s = lines[li];
@@ -127,10 +115,10 @@ footer{text-align:center;padding:60px 0 30px}
 
   // Cards & steps
   var cards = [
-    ['🚀 دیپلوی یک‌کلیکی', 'Railway + Dockerfile، بدون دردسر', 'One-click Railway deploy'],
+    ['🚀 استقرار کنترل‌شده', 'Dockerfile و گردش‌کار GitHub Actions؛ نیازمند تنظیم حساب و دسترسی میزبان', 'Docker build and deployment workflow; hosting credentials and an active plan are required'],
     ['🔷 VLESS + WS', 'اینباند ' + SJ.h + ' روی <code>/pomp-ws</code>', 'Primary inbound on /pomp-ws'],
     ['🔶 VLESS + XHTTP', 'مسیر <code>/pomp-xhttp</code>، حالت auto', 'XHTTP inbound on /pomp-xhttp'],
-    ['🔗 سابسکریپشن خودکار', '<code>/sub/</code> · <code>/json/</code> · <code>/clash/</code>', 'Auto subscription with shared subId'],
+    ['🔗 اشتراک واقعی', 'لینک اشتراک و QR از داده‌های پنل ساخته می‌شود؛ پس از ساخت کاربر و فعال‌سازی inbound', 'Subscription URLs and QR are generated from panel data after users and inbounds are configured'],
     ['🔒 TLS توسط Railway', 'Caddy ریورس‌پراکسی روی یک پورت', 'Caddy routes everything on $PORT'],
     ['🎨 بنر ' + SJ.name, 'رابط اختصاصی POMP NET MOHAMMAD', 'Channel banner inside the panel']
   ];
