@@ -112,9 +112,20 @@ jobs:
             -e XUI_USERNAME=ciadmin -e XUI_PASSWORD="$CI_PANEL_PASSWORD" \
             -v "$DATA_DIR:/etc/x-ui" jinx-source:ci
           cleanup() {
-            docker logs jinx-legacy-ci 2>&1 | tail -n 100 || true
-            docker logs pompnet-upgrade-ci 2>&1 | tail -n 100 || true
-            docker rm -f jinx-legacy-ci pompnet-upgrade-ci >/dev/null 2>&1 || true
+            rc=$?
+            set +e
+            for name in jinx-legacy-ci pompnet-upgrade-ci; do
+              if docker inspect "$name" >/dev/null 2>&1; then
+                echo "===== FINAL CONTAINER STATE: $name ====="
+                docker inspect "$name" --format '{{json .State}}'
+                docker logs "$name" 2>&1 | tail -n 160
+              else
+                echo "===== CONTAINER NOT CREATED OR ALREADY REMOVED: $name ====="
+              fi
+            done
+            docker ps -a
+            docker rm -f jinx-legacy-ci pompnet-upgrade-ci >/dev/null 2>&1
+            exit "$rc"
           }
           trap cleanup EXIT
 
@@ -132,10 +143,14 @@ jobs:
           echo "$old_login" | grep -q '"success":true'
 
           old_count="$(sqlite3 "$DATA_DIR/x-ui.db" "SELECT COUNT(*) FROM inbounds WHERE tag IN ('inbound-jinx-ws','inbound-jinx-xhttp');")"
+          echo "Legacy inbound count: $old_count"
           test "$old_count" = "2"
           old_uuid="$(sqlite3 "$DATA_DIR/x-ui.db" "SELECT json_extract(settings,'$.clients[0].id') FROM inbounds WHERE tag='inbound-jinx-ws';")"
           old_sub_id="$(sqlite3 "$DATA_DIR/x-ui.db" "SELECT json_extract(settings,'$.clients[0].subId') FROM inbounds WHERE tag='inbound-jinx-ws';")"
           old_ws_path="$(sqlite3 "$DATA_DIR/x-ui.db" "SELECT json_extract(stream_settings,'$.wsSettings.path') FROM inbounds WHERE tag='inbound-jinx-ws';")"
+          echo "Legacy UUID present: $([ -n "$old_uuid" ] && echo yes || echo no)"
+          echo "Legacy subscription ID present: $([ -n "$old_sub_id" ] && echo yes || echo no)"
+          echo "Legacy WS path: $old_ws_path"
           test -n "$old_uuid" && test -n "$old_sub_id"
           test "$old_ws_path" = "/jinx"
 
@@ -145,7 +160,12 @@ jobs:
             -p 127.0.0.1:8081:8080 \
             -e PORT=8080 -e RAILWAY_PUBLIC_DOMAIN=localhost \
             -e XUI_USERNAME=ciadmin -e XUI_PASSWORD="$CI_PANEL_PASSWORD" \
-            -v "$DATA_DIR:/etc/x-ui" pompnet-jinx-panel:ci
+            -v "$DATA_DIR:/etc/x-ui" pompnet-jinx-panel:ci || {
+              echo "::error::docker could not create the POMP NET upgrade container"
+              docker ps -a
+              exit 1
+            }
+          docker inspect pompnet-upgrade-ci --format 'POMP NET container state: {{json .State}}'
 
           ready=0
           for i in $(seq 1 90); do
