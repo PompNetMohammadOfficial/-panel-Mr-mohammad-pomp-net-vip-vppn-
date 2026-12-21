@@ -2,6 +2,7 @@ name: POMP NET panel build
 on:
   push:
     branches:
+      - main
       - pompnet/jinx-full-source-transfer
       - pompnet/final-brand-review
   pull_request:
