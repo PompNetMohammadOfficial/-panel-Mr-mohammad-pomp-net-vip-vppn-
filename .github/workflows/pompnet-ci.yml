@@ -27,7 +27,7 @@ jobs:
           set -euo pipefail
           bash -n entrypoint.sh
           grep -Fq 'POMP NET MOHAMMAD' login.html
-          grep -Fq 'pomp-heartbeat' login.html
+          grep -Fq 'pompnet-heartbeat' login.html
           grep -Fq 'POMP NET MOHAMMAD' sjTelegram.html
           grep -Fq 'qrious2.min.js' subpage.html
           grep -Fq 'COPY login.html web/html/login.html' Dockerfile
