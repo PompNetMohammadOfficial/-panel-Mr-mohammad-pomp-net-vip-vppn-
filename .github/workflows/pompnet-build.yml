@@ -128,6 +128,11 @@ jobs:
           }
           trap cleanup EXIT
 
+          # Jinx creates a random panel base path and persists it in the shared volume.
+          old_panel_path="$(docker exec jinx-legacy-ci sh -c 'tr -cd "A-Za-z0-9_-" < /etc/x-ui/superjinx-panelpath')"
+          test -n "$old_panel_path"
+          echo "Detected original Jinx panel base path: /$old_panel_path/"
+
           ready=0
           for i in $(seq 1 90); do
             code="$(docker exec jinx-legacy-ci curl -sS -L -o /tmp/jinx-readiness.html -w '%{http_code}' http://127.0.0.1:8080/$old_panel_path/ 2>/dev/null || true)"
