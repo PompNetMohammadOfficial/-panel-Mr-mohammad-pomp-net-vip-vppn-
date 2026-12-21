@@ -50,6 +50,6 @@
   <circle class="dot d3" cx="1060" cy="230" r="3" fill="#00f0ff"/>
   <circle class="dot d2" cx="150" cy="230" r="3" fill="#ff00e0"/>
   <text class="title" x="600" y="170" text-anchor="middle" font-family="Orbitron, 'Segoe UI', Arial Black, Arial, sans-serif" font-size="104" font-weight="900" letter-spacing="10" fill="url(#neon)" filter="url(#glow)">POMP NET MOHAMMAD</text>
-  <text class="sub" x="600" y="222" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="26" fill="#e9e3ff" letter-spacing="3">3x-ui v2.9.4 · Railway + Caddy · VLESS WS / XHTTP</text>
+  <text class="sub" x="600" y="222" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="26" fill="#e9e3ff" letter-spacing="3">POMP NET MOHAMMAD · Secure Network · VLESS WS / XHTTP</text>
   <text x="600" y="252" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="18" fill="#00f0ff" opacity="0.85">t.me/Super_POMP NET</text>
 </svg>
