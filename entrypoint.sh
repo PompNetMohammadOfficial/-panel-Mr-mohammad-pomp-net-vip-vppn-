@@ -30,7 +30,7 @@ set_kv() { # key value (value must not contain single quotes)
 }
 
 GENPW=0
-if [ -z "$P" ] && [ ! -f "$DB" ]; then P=$(rnd 24); GENPW=1; fi
+if [ -z "$P" ] && [ ! -s "$DB" ]; then P=$(rnd 24); GENPW=1; fi
 
 # Non-guessable paths (persisted in the volume; override with env vars)
 PANEL_PATH=$(secret panelpath "${XUI_PANEL_PATH:-pompnet}" 16)
